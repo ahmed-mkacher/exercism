@@ -1,0 +1,42 @@
+#include "atbash_cipher.h"
+#include <cctype>
+
+#define REVERSE "zyxwvutsrqponmlkjihgfedcba"
+
+namespace atbash_cipher {
+  std::string encode(std::string text) {
+    std::string result;
+    for (size_t i = 0; i < text.length(); i++) {
+      std::string_view alphabet = "abcdefghijklmnopqrstuvwxyz";
+      if (std::isdigit(text[i])) {
+        result += text[i];
+        i++;
+      }
+      if (std::isalpha(text[i])) {
+        size_t index = alphabet.find(tolower(text[i]));
+        result += REVERSE[index];
+      }
+      if (result.length() % 5 == 0)
+        result += " ";
+    }
+    return result;
+  }
+
+  std::string decode(std::string text) {
+    std::string result;
+    for (size_t i = 0; i < text.length(); i++) {
+      std::string_view alphabet = "abcdefghijklmnopqrstuvwxyz";
+      if (std::isdigit(text[i])) {
+        result += text[i];
+        i++;
+      }
+      if (std::isalpha(text[i])) {
+        size_t index = alphabet.find(tolower(text[i]));
+        result += REVERSE[index];
+      }
+      if (result.length() % 5 == 0)
+        result += " ";
+    }
+    return result;
+  }
+} // namespace atbash_cipher
